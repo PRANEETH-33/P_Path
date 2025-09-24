@@ -65,7 +65,7 @@ interface ResumeAnalysis {
       gunningFogIndex: number
     }
   }
-}
+} 
 
 interface ResumeAnalysisResultsProps {
   resumeContent: string
