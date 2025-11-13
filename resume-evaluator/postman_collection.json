@@ -1,0 +1,195 @@
+{
+  "info": {
+    "name": "Resume Evaluator API",
+    "description": "API collection for Resume Evaluator microservice",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{auth_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "auth_token",
+      "value": "your-secret-token-here",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        },
+        "description": "Check API health status"
+      },
+      "response": []
+    },
+    {
+      "name": "Evaluate Resume (Text)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "resume_text",
+              "value": "John Doe\\njohn@example.com | +1-234-567-8900\\n\\nEDUCATION\\nBachelor of Science in Computer Science\\nMIT, 2014-2018\\n\\nEXPERIENCE\\nSoftware Engineer\\nGoogle, Jan 2018 - Present\\n• Developed features\\n• Improved performance\\n\\nSKILLS\\nPython, JavaScript, React, Django, PostgreSQL",
+              "type": "text"
+            },
+            {
+              "key": "include_raw_text",
+              "value": "false",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/evaluate",
+          "host": ["{{base_url}}"],
+          "path": ["evaluate"]
+        },
+        "description": "Evaluate resume from plain text"
+      },
+      "response": []
+    },
+    {
+      "name": "Evaluate Resume with Job Description",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "resume_text",
+              "value": "Jane Smith\\njane@example.com\\n\\nSKILLS\\nPython, Django, PostgreSQL, Docker, AWS\\n\\nEXPERIENCE\\nSenior Developer, 2015-Present (8 years)\\n\\nEDUCATION\\nMaster of Science, Stanford University",
+              "type": "text"
+            },
+            {
+              "key": "job_description",
+              "value": "{\\\"title\\\":\\\"Senior Backend Developer\\\",\\\"required_skills\\\":[\\\"Python\\\",\\\"Django\\\",\\\"PostgreSQL\\\"],\\\"preferred_skills\\\":[\\\"Docker\\\",\\\"AWS\\\"],\\\"experience_years\\\":5,\\\"education_level\\\":\\\"Bachelor\\\"}",
+              "type": "text"
+            },
+            {
+              "key": "include_raw_text",
+              "value": "false",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/evaluate",
+          "host": ["{{base_url}}"],
+          "path": ["evaluate"]
+        },
+        "description": "Evaluate resume against specific job requirements"
+      },
+      "response": []
+    },
+    {
+      "name": "Evaluate Resume (File Upload)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "path/to/resume.pdf"
+            },
+            {
+              "key": "include_raw_text",
+              "value": "true",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/evaluate",
+          "host": ["{{base_url}}"],
+          "path": ["evaluate"]
+        },
+        "description": "Evaluate resume from uploaded file (PDF/DOCX/TXT)"
+      },
+      "response": []
+    },
+    {
+      "name": "Evaluate Resume - Data Scientist Role",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "resume_text",
+              "value": "Alice Johnson\\nalice@example.com\\n\\nEDUCATION\\nPhD in Machine Learning, Stanford (2020)\\n\\nEXPERIENCE\\nML Engineer at Meta, 2020-Present (3 years)\\n\\nSKILLS\\nPython, TensorFlow, PyTorch, Scikit-learn, Pandas, NumPy, AWS, Docker",
+              "type": "text"
+            },
+            {
+              "key": "job_description",
+              "value": "{\\\"title\\\":\\\"Senior Data Scientist\\\",\\\"required_skills\\\":[\\\"Python\\\",\\\"Machine Learning\\\",\\\"TensorFlow\\\",\\\"PyTorch\\\"],\\\"preferred_skills\\\":[\\\"AWS\\\",\\\"Docker\\\",\\\"Kubernetes\\\"],\\\"experience_years\\\":3,\\\"education_level\\\":\\\"Master\\\"}",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/evaluate",
+          "host": ["{{base_url}}"],
+          "path": ["evaluate"]
+        },
+        "description": "Example: Evaluate Data Scientist candidate"
+      },
+      "response": []
+    },
+    {
+      "name": "Evaluate Resume - Frontend Developer",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "resume_text",
+              "value": "Bob Williams\\nbob@example.com | (555) 999-8888\\n\\nEXPERIENCE\\nFrontend Developer at Netflix, 2019-Present (4 years)\\n• Built responsive UIs with React\\n• Improved load time by 40%\\n\\nSKILLS\\nJavaScript, TypeScript, React, Next.js, HTML, CSS, Tailwind\\n\\nEDUCATION\\nBachelor's in CS, UC Berkeley, 2015-2019",
+              "type": "text"
+            },
+            {
+              "key": "job_description",
+              "value": "{\\\"title\\\":\\\"Senior Frontend Engineer\\\",\\\"required_skills\\\":[\\\"JavaScript\\\",\\\"React\\\",\\\"TypeScript\\\"],\\\"preferred_skills\\\":[\\\"Next.js\\\",\\\"Tailwind\\\"],\\\"experience_years\\\":4,\\\"education_level\\\":\\\"Bachelor\\\"}",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/evaluate",
+          "host": ["{{base_url}}"],
+          "path": ["evaluate"]
+        },
+        "description": "Example: Evaluate Frontend Developer candidate"
+      },
+      "response": []
+    }
+  ]
+}

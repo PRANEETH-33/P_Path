@@ -1,0 +1,55 @@
+JANE SMITH
+jane.smith@email.com
+(555) 123-4567
+New York, NY 10001
+
+OBJECTIVE
+Data Scientist with 4 years of experience in machine learning and statistical analysis seeking 
+challenging opportunities to leverage Python, TensorFlow, and cloud technologies.
+
+EDUCATION
+Ph.D. in Data Science
+MIT, Cambridge, MA
+2018 - 2022
+
+B.S. in Mathematics
+Columbia University, New York, NY
+2014 - 2018
+
+WORK EXPERIENCE
+
+Data Scientist
+Amazon Web Services, Seattle, WA
+June 2022 - Present
+• Developed machine learning models for predictive analytics with 92% accuracy
+• Built data pipelines processing 5TB+ daily data using Apache Spark
+• Created interactive dashboards using Tableau and Power BI
+• Collaborated with cross-functional teams to deploy ML models to production
+• Stack: Python, TensorFlow, PyTorch, Scikit-learn, Apache Spark, AWS
+
+Machine Learning Engineer Intern
+Microsoft Research, Redmond, WA
+Summer 2021
+• Researched deep learning architectures for natural language processing
+• Implemented BERT-based models for text classification
+• Published research paper at NeurIPS 2021
+• Tools: Python, PyTorch, Transformers, Docker
+
+Research Assistant
+MIT CSAIL, Cambridge, MA
+2018 - 2022
+• Conducted research in computer vision and deep learning
+• Developed novel CNN architectures for image segmentation
+• Mentored undergraduate students on ML projects
+
+SKILLS
+Programming: Python, R, SQL, Java
+ML/AI: TensorFlow, PyTorch, Scikit-learn, Keras, Pandas, NumPy
+Big Data: Apache Spark, Hadoop, Kafka
+Cloud: AWS, Azure, GCP
+Visualization: Tableau, Power BI, Matplotlib, Seaborn
+Tools: Jupyter, Git, Docker, Kubernetes
+
+PUBLICATIONS
+• "Deep Learning for Medical Image Analysis" - NeurIPS 2021
+• "Efficient Transfer Learning Methods" - ICML 2020
